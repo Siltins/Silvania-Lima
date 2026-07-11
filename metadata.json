@@ -1,0 +1,6 @@
+{
+  "name": "ApexFin",
+  "description": "Plataforma de inteligência financeira premium e gestão de patrimônio pessoal com Dashboard moderno estilo SaaS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

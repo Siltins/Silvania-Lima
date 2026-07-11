@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile containing access and basic details",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Unique user ID from Firebase Auth"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address"
+        },
+        "name": {
+          "type": "string",
+          "description": "User full name"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of user creation"
+        },
+        "blocked": {
+          "type": "boolean",
+          "description": "Whether the user's access has been suspended"
+        }
+      },
+      "required": ["uid", "email", "name", "createdAt"]
+    },
+    "DataDocument": {
+      "title": "DataDocument",
+      "description": "A generic list container for subcollection documents (transactions, cards, etc.)",
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "description": "List of dynamic app entities"
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile document"
+    },
+    "/users/{userId}/data/{documentId}": {
+      "schema": "DataDocument",
+      "description": "Financial configuration and lists data"
+    }
+  }
+}
